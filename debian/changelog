@@ -1,3 +1,9 @@
+cellwriter (1.3.6-1) unstable; urgency=low
+
+  * New upstream release 1.3.6 built from the existing source tree.
+
+ -- Michael Levin <risujin@risujin.org>  Sun, 24 May 2026 00:00:00 +0000
+
 cellwriter (1.3.5-2) unstable; urgency=low
 
   * New upstream release. (Closes: #690214)

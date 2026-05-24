@@ -6,7 +6,6 @@ Uploaders: Andrea Colangelo <warp10@ubuntu.com>
 Build-Depends: debhelper (>= 9),
                autotools-dev,
                libgtk2.0-dev (>= 2.8),
-               libgnome2-dev,
                libxtst-dev
 Standards-Version: 3.9.4
 Homepage: http://risujin.org/cellwriter

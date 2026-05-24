@@ -1,5 +1,5 @@
 
-INCLUDES = @GTK_CFLAGS@
+AM_CPPFLAGS = @GTK_CFLAGS@
 LDADD = @GTK_LIBS@ -lX11 -lXtst
 AM_CFLAGS = -DDATADIR=\"$(datadir)\" -DPKGDATADIR=\"$(pkgdatadir)\"
 
@@ -7,6 +7,7 @@ bin_PROGRAMS = cellwriter
 cellwriter_SOURCES = \
         src/common.h \
         src/recognize.h \
+        src/history.c \
         src/main.c \
         src/window.c \
         src/keyevent.c \
@@ -66,4 +67,11 @@ dist_cellwriterman_DATA = cellwriter.1
 # Distribute the testing application as an added bonus
 EXTRA_DIST = \
         test/test.c \
-        test/Makefile
+        test/Makefile \
+        test/test_history.c
+
+# Unit test program (not installed)
+noinst_PROGRAMS = test_history
+test_history_SOURCES = test/test_history.c src/history.c
+TESTS = test_history
+AM_CPPFLAGS += -I$(srcdir)

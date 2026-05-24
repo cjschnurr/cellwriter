@@ -23,11 +23,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include <gtk/gtk.h>
 #include <math.h>
 
+#define HISTORY_MAX 32
+#define KEYBOARD_SIZE_MIN 480
+
 /*
         Limits
 */
-
-#define HISTORY_MAX 8
 #define KEYBOARD_SIZE_MIN 480
 
 /*

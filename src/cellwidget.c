@@ -24,7 +24,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "common.h"
 #include "recognize.h"
 #include "keys.h"
+#include "history.h"
 #include <string.h>
+#include <stdio.h>
 
 /* stroke.c */
 void smooth_stroke(Stroke *s);
@@ -86,7 +88,7 @@ static cairo_t *cairo = NULL;
 static PangoContext *pango = NULL;
 static PangoFontDescription *pango_font_desc = NULL;
 static KeyWidget *key_widget;
-static gunichar *history[HISTORY_MAX];
+/* history buffer moved to src/history.c via history.h API */
 static int cell_cols, cell_rows, cell_row_view = 0, current_cell = -1, old_cc,
            cell_cols_saved, cell_rows_saved, cell_row_view_saved,
            timeout_source,
@@ -1878,25 +1880,14 @@ int cell_widget_insert(void)
         }
 
         /* Create a UTF-16 string representation */
-        utf16 = g_malloc(sizeof (**history) * (chars + 1));
+        utf16 = g_malloc(sizeof (gunichar) * (chars + 1));
         for (i = 0, j = 0; i < cell_rows * cell_cols; i++)
                 if (cells[i].ch)
                         utf16[j++] = cells[i].ch;
         utf16[j] = 0;
 
-        /* If this text has been entered before, consume that history slot */
-        slot = HISTORY_MAX - 1;
-        for (i = 0; i < slot && history[i]; i++)
-                for (j = 0; history[i][j] == utf16[j]; j++)
-                        if (!utf16[j]) {
-                                slot = i;
-                                break;
-                        }
-
-        /* Save entered text to history */
-        g_free(history[slot]);
-        memmove(history + 1, history, sizeof (*history) * slot);
-        history[0] = utf16;
+        /* Save entered text to history via history module */
+        history_insert(utf16);
 
         cell_widget_clear();
         return TRUE;
@@ -1911,6 +1902,10 @@ static void buffer_menu_item_activate(GtkWidget *widget, gunichar *history)
 {
         int i;
 
+        if (!history) {
+                return;
+        }
+        
         stop_timeout();
         free_cells();
         for (i = 0; history[i]; i++);
@@ -1923,9 +1918,21 @@ static void buffer_menu_item_activate(GtkWidget *widget, gunichar *history)
         unclear(TRUE);
 }
 
+struct BufferMenuItemData {
+        gunichar *history_copy;
+};
+
 static void buffer_menu_item_destroy(GtkWidget *widget, gchar *string)
 {
         g_free(string);
+}
+
+static void buffer_menu_item_history_cleanup(GtkWidget *widget, struct BufferMenuItemData *data)
+{
+        if (data) {
+                g_free(data->history_copy);
+                g_free(data);
+        }
 }
 
 static void buffer_menu_position_func(GtkMenu *menu, gint *x, gint *y,
@@ -1944,18 +1951,27 @@ void cell_widget_show_buffer(GtkWidget *button)
         static GtkWidget *menu;
         int i;
 
-        if (menu)
+        if (menu) {
                 gtk_widget_destroy(GTK_WIDGET(menu));
+        }
         menu = gtk_menu_new();
         g_signal_connect(G_OBJECT(menu), "deactivate",
                          G_CALLBACK(buffer_menu_deactivate), button);
-        for (i = 0; history[i] && i < HISTORY_MAX; i++) {
+        for (i = 0; history_get(i) && i < HISTORY_MAX; i++) {
                 GtkWidget *item;
                 GError *error = NULL;
                 gchar *string;
+                gunichar *history_copy = NULL;
+                struct BufferMenuItemData *data = NULL;
+                int history_len;
+                
+                /* Defensive NULL check (via history_get) */
+                if (!history_get(i)) {
+                        break;
+                }
 
                 /* Convert string from a UTF-16 array to displayable UTF-8 */
-                string = g_ucs4_to_utf8(history[i], -1, NULL, NULL, &error);
+                string = g_ucs4_to_utf8(history_get(i), -1, NULL, NULL, &error);
                 if (error) {
                         g_warning("g_ucs4_to_utf8(): %s", error->message);
                         continue;
@@ -1970,13 +1986,24 @@ void cell_widget_show_buffer(GtkWidget *button)
                         string = reversed;
                 }
 
+                /* Create a copy of the history entry for this menu item */
+                for (history_len = 0; history_get(i)[history_len]; history_len++);
+                history_copy = g_malloc((history_len + 1) * sizeof(gunichar));
+                memcpy(history_copy, history_get(i), (history_len + 1) * sizeof(gunichar));
+
+                /* Create menu item data structure for cleanup */
+                data = g_malloc(sizeof(*data));
+                data->history_copy = history_copy;
+
                 /* Create menu item */
                 item = gtk_menu_item_new_with_label(string);
                 g_signal_connect(G_OBJECT(item), "destroy",
                                  G_CALLBACK(buffer_menu_item_destroy), string);
+                g_signal_connect(G_OBJECT(item), "destroy",
+                                 G_CALLBACK(buffer_menu_item_history_cleanup), data);
                 g_signal_connect(G_OBJECT(item), "activate",
                                  G_CALLBACK(buffer_menu_item_activate),
-                                 history[i]);
+                                 history_copy);
                 gtk_menu_attach(GTK_MENU(menu), item, 0, 1, i, i + 1);
         }
 
@@ -2092,7 +2119,7 @@ GtkWidget *cell_widget_new(void)
         cell_widget_enable_xinput(xinput_enabled);
 
         /* Clear history */
-        memset(history, 0, sizeof (history));
+        history_init();
 
         return hbox;
 }

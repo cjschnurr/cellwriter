@@ -1,0 +1,152 @@
+
+(cellwriter:27460): Gtk-WARNING **: 16:21:24.691: Unable to locate theme engine in module_path: "adwaita",
+[HISTORY_mod] Inserted entry 0x559e8a5d9590, valid slots potentially 0..2
+[HISTORY_mod] Inserted entry 0x559e8a567650, valid slots potentially 0..2
+[HISTORY_mod] Inserted entry 0x559e8a5f64c0, valid slots potentially 0..2
+[HISTORY_mod] Inserted entry 0x559e8a3f5040, valid slots potentially 0..2
+[WINDOW] buffer_button_pressed() called
+[WINDOW] Checking toggle button active state...
+[WINDOW] Button not active, calling cell_widget_show_buffer()
+[MENU] cell_widget_show_buffer() called
+[MENU] Building menu items, scanning history array...
+[MENU] Processing history[0]=0x559e8a3f5040
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a5d4250
+[MENU]   Created cleanup data=0x559e8a6d1850
+[MENU] Processing history[1]=0x559e8a5f64c0
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a5442b0
+[MENU]   Created cleanup data=0x559e8a5699b0
+[MENU] Processing history[2]=0x559e8a567650
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a610840
+[MENU]   Created cleanup data=0x559e8a5f66a0
+[WINDOW] Returned from cell_widget_show_buffer(), setting active
+[WINDOW] Toggle button set active
+[HISTORY_mod] Inserted entry 0x559e8a554440, valid slots potentially 0..2
+[WINDOW] buffer_button_pressed() called
+[WINDOW] Checking toggle button active state...
+[WINDOW] Button not active, calling cell_widget_show_buffer()
+[MENU] cell_widget_show_buffer() called
+[MENU] Destroying old menu
+[MENU] Building menu items, scanning history array...
+[MENU] Processing history[0]=0x559e8a554440
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a56d4e0
+[MENU]   Created cleanup data=0x559e8a59db90
+[MENU] Processing history[1]=0x559e8a3f5040
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a58adc0
+[MENU]   Created cleanup data=0x559e8a364f80
+[MENU] Processing history[2]=0x559e8a5f64c0
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a58ada0
+[MENU]   Created cleanup data=0x559e8a4dade0
+[WINDOW] Returned from cell_widget_show_buffer(), setting active
+[WINDOW] Toggle button set active
+[WINDOW] buffer_button_pressed() called
+[WINDOW] Checking toggle button active state...
+[WINDOW] Button not active, calling cell_widget_show_buffer()
+[MENU] cell_widget_show_buffer() called
+[MENU] Destroying old menu
+[MENU] Building menu items, scanning history array...
+[MENU] Processing history[0]=0x559e8a554440
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a547a90
+[MENU]   Created cleanup data=0x559e8a5de780
+[MENU] Processing history[1]=0x559e8a3f5040
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a5c4e50
+[MENU]   Created cleanup data=0x559e8a5959d0
+[MENU] Processing history[2]=0x559e8a5f64c0
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a6e3f80
+[MENU]   Created cleanup data=0x559e8a5699b0
+[WINDOW] Returned from cell_widget_show_buffer(), setting active
+[WINDOW] Toggle button set active
+[HISTORY_mod] Inserted entry 0x559e8a617e70, valid slots potentially 0..2
+[WINDOW] buffer_button_pressed() called
+[WINDOW] Checking toggle button active state...
+[WINDOW] Button not active, calling cell_widget_show_buffer()
+[MENU] cell_widget_show_buffer() called
+[MENU] Destroying old menu
+[MENU] Building menu items, scanning history array...
+[MENU] Processing history[0]=0x559e8a617e70
+[MENU]   History entry has 5 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a6e3fc0
+[MENU]   Created cleanup data=0x559e8a5848c0
+[MENU] Processing history[1]=0x559e8a554440
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a58ada0
+[MENU]   Created cleanup data=0x559e8a5d9570
+[MENU] Processing history[2]=0x559e8a3f5040
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a595930
+[MENU]   Created cleanup data=0x559e8a595da0
+[WINDOW] Returned from cell_widget_show_buffer(), setting active
+[WINDOW] Toggle button set active
+[WINDOW] buffer_button_pressed() called
+[WINDOW] Checking toggle button active state...
+[WINDOW] Button not active, calling cell_widget_show_buffer()
+[MENU] cell_widget_show_buffer() called
+[MENU] Destroying old menu
+[MENU] Building menu items, scanning history array...
+[MENU] Processing history[0]=0x559e8a617e70
+[MENU]   History entry has 5 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a5a08c0
+[MENU]   Created cleanup data=0x559e8a34d1e0
+[MENU] Processing history[1]=0x559e8a554440
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a6e3f80
+[MENU]   Created cleanup data=0x559e8a6cdfc0
+[MENU] Processing history[2]=0x559e8a3f5040
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a567680
+[MENU]   Created cleanup data=0x559e8a617ef0
+[WINDOW] Returned from cell_widget_show_buffer(), setting active
+[WINDOW] Toggle button set active
+[HISTORY_mod] Inserted entry 0x559e8a5de780, valid slots potentially 0..2
+[HISTORY_mod] Inserted entry 0x559e8a5721e0, valid slots potentially 0..2
+[HISTORY_mod] Inserted entry 0x559e8a6c13a0, valid slots potentially 0..2
+[HISTORY_mod] Inserted entry 0x559e8a549960, valid slots potentially 0..2
+[WINDOW] buffer_button_pressed() called
+[WINDOW] Checking toggle button active state...
+[WINDOW] Button not active, calling cell_widget_show_buffer()
+[MENU] cell_widget_show_buffer() called
+[MENU] Destroying old menu
+[MENU] Building menu items, scanning history array...
+[MENU] Processing history[0]=0x559e8a549960
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a606ac0
+[MENU]   Created cleanup data=0x559e8a3e1e00
+[MENU] Processing history[1]=0x559e8a6c13a0
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a595930
+[MENU]   Created cleanup data=0x559e8a5d9de0
+[MENU] Processing history[2]=0x559e8a5721e0
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a44f1e0
+[MENU]   Created cleanup data=0x559e8a5442b0
+[WINDOW] Returned from cell_widget_show_buffer(), setting active
+[WINDOW] Toggle button set active
+[HISTORY_mod] Inserted entry 0x559e8a596fe0, valid slots potentially 0..2
+[WINDOW] buffer_button_pressed() called
+[WINDOW] Checking toggle button active state...
+[WINDOW] Button not active, calling cell_widget_show_buffer()
+[MENU] cell_widget_show_buffer() called
+[MENU] Destroying old menu
+[MENU] Building menu items, scanning history array...
+[MENU] Processing history[0]=0x559e8a596fe0
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a5721e0
+[MENU]   Created cleanup data=0x559e8a5e8800
+[MENU] Processing history[1]=0x559e8a549960
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a5c4e50
+[MENU]   Created cleanup data=0x559e8a429660
+[MENU] Processing history[2]=0x559e8a6c13a0
+[MENU]   History entry has 1 characters, copying...
+[MENU]   Copied to history_copy=0x559e8a5442b0
+[MENU]   Created cleanup data=0x559e8a5d9570
+[WINDOW] Returned from cell_widget_show_buffer(), setting active
+[WINDOW] Toggle button set active
